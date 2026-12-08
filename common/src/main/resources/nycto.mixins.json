@@ -98,6 +98,7 @@
 	"api.power.client.HudMixin",
 	"api.power.client.MinecraftMixin",
 	"api.power.client.OptionsMixin",
+	"api.power.client.integration.controlify.InGameInputHandlerMixin",
 	"coffin.client.LivingEntityRendererMixin",
 	"hunter.client.WolfArmorLayerMixin",
 	"hunter.client.WolfRendererMixin",

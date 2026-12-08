@@ -23,6 +23,9 @@ public class NyctoMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.contains("integration.anthropophagy")) {
 			return FabricLoader.getInstance().isModLoaded("anthropophagy");
 		}
+		if (mixinClassName.contains("integration.controlify")) {
+			return FabricLoader.getInstance().isModLoaded("controlify");
+		}
 		return true;
 	}
 

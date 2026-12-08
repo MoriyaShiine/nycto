@@ -62,4 +62,5 @@ dependencies {
 	implementation("moriyashiine.anthropophagy:anthropophagy-neoforge:${anthropophagy_version}")
 	compileOnly("moriyashiine.hearty-meals:hearty-meals-neoforge:${hearty_meals_version}")
 	compileOnly("moriyashiine.superb-steeds:superb-steeds-neoforge:${superb_steeds_version}")
+	compileOnly("maven.modrinth:controlify:${controlify_version}")
 }

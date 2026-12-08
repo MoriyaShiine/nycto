@@ -23,6 +23,7 @@ dependencies {
 	localImplementation("moriyashiine.anthropophagy:anthropophagy-fabric:${anthropophagy_version}")
 	compileOnly("moriyashiine.hearty-meals:hearty-meals-fabric:${hearty_meals_version}")
 	compileOnly("moriyashiine.superb-steeds:superb-steeds-fabric:${superb_steeds_version}")
+	compileOnly("maven.modrinth:controlify:${controlify_version}")
 }
 
 def commonJava = configurations.consumable("commonJava")
