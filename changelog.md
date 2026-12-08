@@ -1,4 +1,11 @@
 ------------------------------------------------------
+Version 26.3-b4
+------------------------------------------------------
+- fix controllers bypassing stun (fixes https://github.com/MoriyaShiine/nycto/issues/21)
+- fix vampiric thrall description not including defend
+- add Controlify support
+
+------------------------------------------------------
 Version 26.3-b3
 ------------------------------------------------------
 - vampires now target iron golems
