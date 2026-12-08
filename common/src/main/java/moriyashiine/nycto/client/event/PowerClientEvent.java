@@ -10,6 +10,7 @@ import moriyashiine.nycto.common.payload.UsePowerPayload;
 import moriyashiine.nycto.common.util.NyctoUtil;
 import moriyashiine.strawberrylib.api.module.SLibClientUtils;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.client.player.ClientHotbarScrollEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -18,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,6 +33,7 @@ public class PowerClientEvent {
 		UseBlockCallback.EVENT.register(new UseBlock());
 		UseEntityCallback.EVENT.register(new UseEntity());
 		UseItemCallback.EVENT.register(new UseItem());
+		ClientHotbarScrollEvents.ALLOW.register(new Scroll());
 		ClientTickEvents.END_LEVEL_TICK.register(new Tick());
 	}
 
@@ -72,6 +75,14 @@ public class PowerClientEvent {
 			if (cooldown > 0) {
 				cooldown--;
 			}
+		}
+	}
+
+	private static class Scroll implements ClientHotbarScrollEvents.Allow {
+		@Override
+		public boolean allowScroll(Inventory inventory, int currentSlot, int newSlot, double xOffset, double yOffset) {
+			TransformationComponent transformation = NyctoEntityComponents.TRANSFORMATION.get(inventory.player);
+			return !(isActive(inventory.player, transformation) && scrollPowerIndex(inventory.player, -yOffset));
 		}
 	}
 

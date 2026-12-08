@@ -97,7 +97,6 @@
 	"api.power.client.ControlsOptionScreenMixin",
 	"api.power.client.HudMixin",
 	"api.power.client.MinecraftMixin",
-	"api.power.client.MouseHandlerMixin",
 	"api.power.client.OptionsMixin",
 	"coffin.client.LivingEntityRendererMixin",
 	"hunter.client.WolfArmorLayerMixin",
