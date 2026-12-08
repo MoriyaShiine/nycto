@@ -34,7 +34,7 @@ You may choose up to 6 vampire powers at a time out of 13 total:
 - Hypnotize: Forces all nearby mobs to follow and defend you for some time, or briefly stuns them if they're a player. Hypnotized mobs can have their blood sucked without damaging them. Success is dependent on their current health. Removes hypnosis instead when sneaking.
 - Keen Senses: Highlights mobs with a color depending on their blood type and shows their health, including those that are invisible or behind walls. Muffles sounds and grants a speed boost while active. Costs blood to maintain.
 - Mist Form: Transforms you into a cloud of mist, becoming invisible, negating fall damage, and phasing through most nonsolid blocks. Attacking a mob always results in a critical hit and reveals you. The first hit of damage you take is negated and reveals you. Costs blood to maintain.
-- Vampiric Thrall: Permanently enthralls a humanoid mob or tamed horse or wolf to become your minion. Thralls retain their abilities from before their undeath. Success is dependent on their current health. Can be told to either follow, stay, or wander by sneak interacting. Can be fed Blood Bottles by sneak interacting.
+- Vampiric Thrall: Permanently enthralls a humanoid mob or tamed horse or wolf to become your minion. Thralls retain their abilities from before their undeath. Success is dependent on their current health. Can be told to follow, stay, wander, or defend by sneak interacting. Can be fed Blood Bottles by sneak interacting.
 ```
 
 Every other power you choose must also come with a chosen weakness:
