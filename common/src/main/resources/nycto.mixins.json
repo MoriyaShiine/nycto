@@ -122,7 +122,7 @@
 	"power.vampire.mistform.client.LivingEntityRendererMixin",
 	"power.vampire.vampiricthrall.client.LivingEntityRendererMixin",
 	"power.vampire.vampiricthrall.mobspecific.client.HorseRendererMixin",
-	"stunned.client.KeyboardInputMixin",
+	"stunned.client.LocalPlayerMixin",
 	"vampire.client.EntityRendererMixin",
 	"vampire.client.HudMixin",
 	"vampiricdagger.client.ConditionalItemModelPropertiesMixin",
