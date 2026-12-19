@@ -7,6 +7,7 @@ import moriyashiine.nycto.api.init.NyctoRegistries;
 import moriyashiine.nycto.api.world.transformation.Transformation;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -26,7 +27,7 @@ public class TransformationCommand implements CommandRegistrationCallback {
 
 	@Override
 	public void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext, Commands.CommandSelection selection) {
-		dispatcher.register(literal("transformation").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+		dispatcher.register(literal("transformation").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(literal("get")
 						.then(argument("player", EntityArgument.player())
 								.executes(ctx -> {
@@ -36,7 +37,7 @@ public class TransformationCommand implements CommandRegistrationCallback {
 								})))
 				.then(literal("set")
 						.then(argument("players", EntityArgument.players())
-								.then(argument("transformation", ResourceArgument.resource(buildContext, NyctoRegistries.TRANSFORMATION_KEY))
+								.then(argument("transformation", ResourceArgument.resource(NyctoRegistries.TRANSFORMATION_KEY))
 										.executes(ctx -> {
 											Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "players");
 											Transformation transformation = ResourceArgument.getResource(ctx, "transformation", NyctoRegistries.TRANSFORMATION_KEY).value();

@@ -3,12 +3,11 @@ package moriyashiine.nycto.mixin.api.power.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import moriyashiine.nycto.client.event.PowerClientEvent;
 import moriyashiine.nycto.common.component.entity.TransformationComponent;
 import moriyashiine.nycto.common.init.NyctoEntityComponents;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -33,8 +32,8 @@ public abstract class HudMixin {
 		return original;
 	}
 
-	@WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 0))
-	private void nycto$powerHotbarTexture(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
+	@WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 0))
+	private void nycto$powerHotbarTexture(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
 		TransformationComponent transformation = NyctoEntityComponents.TRANSFORMATION.get(getCameraPlayer());
 		if (PowerClientEvent.isActive(getCameraPlayer(), transformation)) {
 			Identifier hotbarTexture = transformation.getTransformation().getPowerHotbarTextureSet().powerHotbarTexture();
@@ -42,11 +41,11 @@ public abstract class HudMixin {
 				location = hotbarTexture;
 			}
 		}
-		original.call(instance, renderPipeline, location, x, y, width, height);
+		original.call(instance, guiPipeline, location, x, y, width, height);
 	}
 
-	@WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 1))
-	private void nycto$powerHotbarSelectionTexture(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
+	@WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 1))
+	private void nycto$powerHotbarSelectionTexture(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
 		TransformationComponent transformation = NyctoEntityComponents.TRANSFORMATION.get(getCameraPlayer());
 		if (PowerClientEvent.isActive(getCameraPlayer(), transformation)) {
 			Identifier hotbarSelectionTexture = transformation.getTransformation().getPowerHotbarTextureSet().powerHotbarSelectionTexture();
@@ -54,10 +53,10 @@ public abstract class HudMixin {
 				location = hotbarSelectionTexture;
 			}
 		}
-		original.call(instance, renderPipeline, location, x, y, width, height);
+		original.call(instance, guiPipeline, location, x, y, width, height);
 	}
 
-	@ModifyArg(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 1), index = 2)
+	@ModifyArg(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 1), index = 2)
 	private int nycto$powerHotbar(int x) {
 		TransformationComponent transformation = NyctoEntityComponents.TRANSFORMATION.get(getCameraPlayer());
 		if (PowerClientEvent.isActive(getCameraPlayer(), transformation)) {
@@ -67,7 +66,7 @@ public abstract class HudMixin {
 	}
 
 	@Inject(method = "extractSlot", at = @At("HEAD"), cancellable = true)
-	private void nycto$powerHotbar(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
+	private void nycto$powerHotbar(GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
 		if (PowerClientEvent.isActive(player, NyctoEntityComponents.TRANSFORMATION.get(player))) {
 			ci.cancel();
 		}

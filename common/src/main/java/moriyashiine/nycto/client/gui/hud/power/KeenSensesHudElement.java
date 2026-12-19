@@ -2,7 +2,6 @@ package moriyashiine.nycto.client.gui.hud.power;
 
 import moriyashiine.nycto.common.init.NyctoEntityComponents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Mth;
@@ -10,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 
 public class KeenSensesHudElement implements HudElement {
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft client = Minecraft.getInstance();
 		Player player = client.player;
 		if (player != null) {

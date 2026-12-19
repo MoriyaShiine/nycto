@@ -125,7 +125,6 @@
 	"stunned.client.LocalPlayerMixin",
 	"vampire.client.EntityRendererMixin",
 	"vampire.client.HudMixin",
-	"vampiricdagger.client.ConditionalItemModelPropertiesMixin",
 	"woodenstake.client.ItemModelResolverMixin",
 	"woodenstake.client.MinecraftMixin"
   ],

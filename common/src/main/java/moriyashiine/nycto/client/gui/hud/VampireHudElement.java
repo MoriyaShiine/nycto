@@ -4,10 +4,9 @@ import moriyashiine.nycto.api.NyctoAPI;
 import moriyashiine.nycto.common.Nycto;
 import moriyashiine.nycto.common.component.entity.BloodComponent;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +23,7 @@ public class VampireHudElement implements HudElement {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft client = Minecraft.getInstance();
 		if (client.player.isShiftKeyDown() && client.player.slib$exists() && NyctoAPI.isVampire(client.player)) {
 			if (client.crosshairPickEntity instanceof LivingEntity living && NyctoAPI.hasBlood(living)) {
@@ -38,14 +37,14 @@ public class VampireHudElement implements HudElement {
 		float blood = ((float) NyctoAPI.getBlood(living) / BloodComponent.MAX_BLOOD * droplets);
 		int full = (int) blood;
 		for (int i = 0; i < full; i++) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getTexture(1, poorBlood), x - i * 8, y, 9, 9);
+			graphics.blitSprite(GuiPipeline.TEXTURED, getTexture(1, poorBlood), x - i * 8, y, 9, 9);
 		}
 		if (full < droplets) {
 			float remaining = blood - full;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getTexture(remaining, poorBlood), x - full * 8, y, 9, 9);
+			graphics.blitSprite(GuiPipeline.TEXTURED, getTexture(remaining, poorBlood), x - full * 8, y, 9, 9);
 		}
 		for (int i = (full + 1); i < droplets; i++) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getTexture(0, poorBlood), x - i * 8, y, 9, 9);
+			graphics.blitSprite(GuiPipeline.TEXTURED, getTexture(0, poorBlood), x - i * 8, y, 9, 9);
 		}
 	}
 

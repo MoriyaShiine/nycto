@@ -45,13 +45,13 @@ public abstract class AltarMenu extends AbstractContainerMenu {
 	public AltarMenu(MenuType<?> type, int containerId, Inventory inventory, ContainerLevelAccess access, TagKey<Power> allowedPowers) {
 		super(type, containerId);
 		this.access = access;
-		addSlot(new Slot(altarSlots, 0, 122, 94) {
+		addSlot(new Slot(altarSlots, 0, 122, 94, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemStack.isSameItem(stack, itemCost);
 			}
 		});
-		addSlot(new Slot(altarSlots, 1, 142, 94) {
+		addSlot(new Slot(altarSlots, 1, 142, 94, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return isAlternateMaterial(stack);

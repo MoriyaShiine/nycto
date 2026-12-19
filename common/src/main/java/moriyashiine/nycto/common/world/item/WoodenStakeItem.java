@@ -19,7 +19,6 @@ import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 
 public class WoodenStakeItem extends BlockItem implements ProjectileItem {
 	public static final int DAMAGE = 3;
@@ -27,7 +26,6 @@ public class WoodenStakeItem extends BlockItem implements ProjectileItem {
 
 	public WoodenStakeItem(Block block, Properties properties) {
 		super(block, properties);
-		DispenserBlock.registerProjectileBehavior(this);
 	}
 
 	@Override

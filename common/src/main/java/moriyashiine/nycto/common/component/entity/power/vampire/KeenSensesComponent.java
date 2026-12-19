@@ -7,7 +7,6 @@ import moriyashiine.nycto.common.init.NyctoPowers;
 import moriyashiine.nycto.common.init.NyctoSoundEvents;
 import moriyashiine.strawberrylib.api.module.SLibUtils;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
@@ -59,7 +58,7 @@ public class KeenSensesComponent implements AutoSyncedComponent, CommonTickingCo
 		} else {
 			distance = 0;
 		}
-		distance = Mth.clamp(distance, 0, maxDistance);
+		distance = Math.clamp(distance, 0, maxDistance);
 		if (renderTicks > 0) {
 			renderTicks--;
 		}

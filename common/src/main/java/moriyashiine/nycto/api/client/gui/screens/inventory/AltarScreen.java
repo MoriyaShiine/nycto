@@ -9,10 +9,10 @@ import moriyashiine.nycto.common.payload.SwapPowersFromAltarPayload;
 import moriyashiine.strawberrylib.api.module.SLibClientUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CyclingSlotBackground;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -42,24 +42,18 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
-		extractTooltip(graphics, mouseX, mouseY);
-	}
-
-	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int posX = (width - imageWidth) / 2;
 		int posY = (height - imageHeight) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, getBackgroundTexture(), posX, posY, 0, 0, imageWidth, imageHeight, 256, 256);
-		extractSlots(graphics, posX, posY, a);
-		extractCheckmark(graphics, posX, posY, mouseX, mouseY);
-		extractPowers(graphics, posX + 13, posY + 17, mouseX, mouseY);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getUnselectedPowersTexture(), posX + 11, posY + 15, 157, 39);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getUnselectedWeaknessesTexture(), posX + 11, posY + 57, 157, 21);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getCurrentPowersTexture(), posX + 11, posY + 84, 107, 21);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getCurrentWeaknessesTexture(), posX + 11, posY + 107, 107, 21);
+		graphics.blit(GuiPipeline.TEXTURED, getBackgroundTexture(), posX, posY, 0, 0, imageWidth, imageHeight, 256, 256);
+		extractSlots(graphics, posX, posY);
+		extractCheckmark(graphics, posX, posY, graphics.mouseX(), graphics.mouseY());
+		extractPowers(graphics, posX + 13, posY + 17, graphics.mouseX(), graphics.mouseY());
+		graphics.blitSprite(GuiPipeline.TEXTURED, getUnselectedPowersTexture(), posX + 11, posY + 15, 157, 39);
+		graphics.blitSprite(GuiPipeline.TEXTURED, getUnselectedWeaknessesTexture(), posX + 11, posY + 57, 157, 21);
+		graphics.blitSprite(GuiPipeline.TEXTURED, getCurrentPowersTexture(), posX + 11, posY + 84, 107, 21);
+		graphics.blitSprite(GuiPipeline.TEXTURED, getCurrentWeaknessesTexture(), posX + 11, posY + 107, 107, 21);
 	}
 
 	@Override
@@ -83,7 +77,7 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 						AltarMenu.apply(minecraft.player, id);
 						ApplyPowerFromAltarPayload.send(id);
 					}
-					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 					selectedPowerIndex = selectedWeaknessIndex = -1;
 					return true;
 				}
@@ -99,7 +93,7 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 					selectedPowerIndex = clickedIndex;
 				}
 				if ((selectedPowerIndex != -1 && !clicked.getSecond()) || (selectedWeaknessIndex != -1 && clicked.getSecond())) {
-					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 					return true;
 				}
 			}
@@ -110,7 +104,7 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 			int clickedIndex = clicked.getFirst();
 			if (clickedIndex != -1) {
 				if (!clicked.getSecond() || menu.playerPowers.stream().filter(Power::isWeakness).collect(Collectors.toSet()).size() >= 2) {
-					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+					minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 					Power first = null;
 					if (selectedPlayerPowerIndex != -1) {
 						first = menu.playerPowers.get(selectedPlayerPowerIndex);
@@ -132,18 +126,18 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 		return super.mouseClicked(event, doubleClick);
 	}
 
-	private void extractSlots(GuiGraphicsExtractor graphics, int posX, int posY, float a) {
+	private void extractSlots(GuiGraphicsExtractor graphics, int posX, int posY) {
 		if (menu.getPlayerPowers() < MAX_PLAYER_POWERS) {
 			graphics.item(menu.itemCost, posX + 122, posY + 94);
 			// rendering the slot texture again after the item mimics transparency
-			graphics.blit(RenderPipelines.GUI_TEXTURED, getBackgroundTexture(), posX + 122, posY + 94, 122, 94, 16, 16, 16, 16, 256, 256, 0x7FFFFFFF);
+			graphics.blit(GuiPipeline.TEXTURED, getBackgroundTexture(), posX + 122, posY + 94, 122, 94, 16, 16, 16, 16, 256, 256, 0x7FFFFFFF);
 		}
-		itemCostBackground.extractRenderState(menu, graphics, a, posX, posY);
+		itemCostBackground.extractRenderState(menu, graphics, posX, posY);
 	}
 
 	private void extractCheckmark(GuiGraphicsExtractor graphics, int posX, int posY, int mouseX, int mouseY) {
 		if (isCheckmarkInBounds(posX, posY, mouseX, mouseY)) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getCheckmarkHighlightedTexture(), posX + CHECKMARK_X, posY + CHECKMARK_Y, 16, 16);
+			graphics.blitSprite(GuiPipeline.TEXTURED, getCheckmarkHighlightedTexture(), posX + CHECKMARK_X, posY + CHECKMARK_Y, 16, 16);
 			if (menu.getPlayerPowers() < MAX_PLAYER_POWERS) {
 				if (infoTexts == null) {
 					MutableComponent expCost = Component.translatable("tooltip.nycto.experience_level_cost", menu.getExpCost()).withStyle(ChatFormatting.GREEN);
@@ -177,7 +171,7 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 				graphics.setComponentTooltipForNextFrame(font, infoTexts, mouseX, mouseY);
 			}
 		} else {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getCheckmarkTexture(), posX + CHECKMARK_X, posY + CHECKMARK_Y, 16, 16);
+			graphics.blitSprite(GuiPipeline.TEXTURED, getCheckmarkTexture(), posX + CHECKMARK_X, posY + CHECKMARK_Y, 16, 16);
 			infoTexts = null;
 		}
 	}
@@ -199,7 +193,7 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 			int offsetY = (row * 17) + (power.isWeakness() ? 42 : 0);
 			extractPowerInfo(power, graphics, posX + offsetX, posY + offsetY, mouseX, mouseY);
 			boolean transparent = (power.isWeakness() && !needsWeakness) || menu.getPlayerPowers() >= MAX_PLAYER_POWERS;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, power.getOrCreateTextureLocation(), posX + offsetX, posY + offsetY, 0, 0, 16, 16, 16, 16, 16, 16, transparent ? 0X7FFFFFFF : -1);
+			graphics.blit(GuiPipeline.TEXTURED, power.getOrCreateTextureLocation(), posX + offsetX, posY + offsetY, 0, 0, 16, 16, 16, 16, 16, 16, transparent ? 0X7FFFFFFF : -1);
 			if (selectedPowerIndex == i || selectedWeaknessIndex == i) {
 				graphics.fill(posX + offsetX, posY + offsetY, posX + offsetX + 16, posY + offsetY + 16, Integer.MAX_VALUE);
 			}
@@ -217,7 +211,7 @@ public abstract class AltarScreen<T extends AltarMenu> extends AbstractContainer
 			}
 			int offsetY = 69 + (power.isWeakness() ? 23 : 0);
 			extractPowerInfo(power, graphics, posX + offsetX, posY + offsetY, mouseX, mouseY);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, power.getOrCreateTextureLocation(), posX + offsetX, posY + offsetY, 0, 0, 16, 16, 16, 16);
+			graphics.blit(GuiPipeline.TEXTURED, power.getOrCreateTextureLocation(), posX + offsetX, posY + offsetY, 0, 0, 16, 16, 16, 16);
 			if (selectedPlayerPowerIndex == i) {
 				graphics.fill(posX + offsetX, posY + offsetY, posX + offsetX + 16, posY + offsetY + 16, Integer.MAX_VALUE);
 			}

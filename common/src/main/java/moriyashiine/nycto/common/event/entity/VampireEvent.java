@@ -83,7 +83,7 @@ public class VampireEvent {
 				if (progress > 0) {
 					if (progress > 0.25F && entity.level() instanceof ServerLevel level) {
 						level.sendParticles(NyctoParticleTypes.BLOOD, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(), 8, entity.getBbWidth() / 2, 0, entity.getBbWidth() / 2, 0.15);
-						SLibUtils.playSound(entity, SoundEvents.SLIME_BLOCK_FALL, 1, 0.75F);
+						SLibUtils.playSound(entity, SoundEvents.SLIME_BLOCK.fallSound(), 1, 0.75F);
 						entity.gameEvent(GameEvent.ENTITY_ACTION);
 					}
 					return delta.add(0, progress * 0.34F, 0);

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(FoodData.class)
 public class FoodDataMixin {
-	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isHurt()Z"))
+	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;canHealNaturally()Z"))
 	private boolean nycto$healBlock(boolean original, ServerPlayer player) {
 		return original && !NyctoAPI.isHealingBlocked(player);
 	}

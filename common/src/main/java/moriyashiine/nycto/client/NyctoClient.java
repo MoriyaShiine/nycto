@@ -33,6 +33,7 @@ import moriyashiine.nycto.client.renderer.entity.model.*;
 import moriyashiine.nycto.client.renderer.entity.vampiricthrall.HorseVampiricThrallRenderer;
 import moriyashiine.nycto.client.renderer.entity.vampiricthrall.VexVampiricThrallRenderer;
 import moriyashiine.nycto.client.renderer.entity.vampiricthrall.WolfVampiricThrallRenderer;
+import moriyashiine.nycto.client.renderer.item.properties.conditional.FullDaggerProperty;
 import moriyashiine.nycto.common.Nycto;
 import moriyashiine.nycto.common.init.*;
 import moriyashiine.strawberrylib.api.registry.client.particle.AnchoredParticle;
@@ -48,19 +49,19 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.ToggleKeyMapping;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.ambient.BatModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.particle.SpellParticle;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
+
+import static moriyashiine.strawberrylib.api.module.SLibClientRegistries.*;
 
 public class NyctoClient implements ClientModInitializer {
 	private static final KeyMapping.Category KEYMAPPING_CATEGORY = KeyMapping.Category.register(Nycto.id(Nycto.MOD_ID));
@@ -98,12 +99,14 @@ public class NyctoClient implements ClientModInitializer {
 		ArmorRenderer.register(context -> new HunterArmorRenderer(context, EquipmentSlot.CHEST, werewolfHunterArmorTexture), NyctoItems.WEREWOLF_HUNTER_CHESTPLATE);
 		ArmorRenderer.register(context -> new HunterArmorRenderer(context, EquipmentSlot.LEGS, werewolfHunterArmorTexture), NyctoItems.WEREWOLF_HUNTER_LEGGINGS);
 		ArmorRenderer.register(context -> new HunterArmorRenderer(context, EquipmentSlot.FEET, werewolfHunterArmorTexture), NyctoItems.WEREWOLF_HUNTER_BOOTS);
+
+		registerConditionalItemModelProperty(Nycto.id("full_dagger"), FullDaggerProperty.MAP_CODEC);
 	}
 
 	private void initEntities() {
-		EntityRenderers.register(NyctoEntityTypes.WOODEN_STAKE, WoodenStakeRenderer::new);
-		EntityRenderers.register(NyctoEntityTypes.FIREBOMB, ThrownItemRenderer::new);
-		EntityRenderers.register(NyctoEntityTypes.BLOOD_FLECHETTE, BloodFlechetteRenderer::new);
+		registerEntityRenderer(NyctoEntityTypes.WOODEN_STAKE, WoodenStakeRenderer::new);
+		registerEntityRenderer(NyctoEntityTypes.FIREBOMB, ThrownItemRenderer::new);
+		registerEntityRenderer(NyctoEntityTypes.BLOOD_FLECHETTE, BloodFlechetteRenderer::new);
 		ModelLayerRegistry.registerModelLayer(BloodrushAuraLayer.LAYER, () -> LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(1), false), 64, 64));
 		ModelLayerRegistry.registerModelLayer(BloodrushAuraLayer.LAYER_SLIM, () -> LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(1), true), 64, 64));
 		ModelLayerRegistry.registerModelLayer(BloodBarrierModel.LAYER, BloodBarrierModel::createBodyLayer);
@@ -114,11 +117,11 @@ public class NyctoClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(VampireCarnageAuraLayer.LAYER, VampireModel::createBodyLayer);
 
 		ModelLayerRegistry.registerModelLayer(VampireModel.LAYER, VampireModel::createBodyLayer);
-		EntityRenderers.register(NyctoEntityTypes.VAMPIRE, VampireRenderer::new);
+		registerEntityRenderer(NyctoEntityTypes.VAMPIRE, VampireRenderer::new);
 		ModelLayerRegistry.registerModelLayer(HunterModel.LAYER, HunterModel::createHunterBodyLayer);
-		EntityRenderers.register(NyctoEntityTypes.HUNTER, HunterRenderer::new);
+		registerEntityRenderer(NyctoEntityTypes.HUNTER, HunterRenderer::new);
 		ModelLayerRegistry.registerModelLayer(DarkFormModel.LAYER, DarkFormModel::createBodyLayer);
-		EntityRenderers.register(NyctoEntityTypes.DARK_FORM, DarkFormRenderer::new);
+		registerEntityRenderer(NyctoEntityTypes.DARK_FORM, DarkFormRenderer::new);
 
 		ModelLayerRegistry.registerArmorModelLayers(VampireArmorModel.MODEL_LAYERS, VampireArmorModel::createArmorMeshSet);
 		ModelLayerRegistry.registerArmorModelLayers(HunterArmorModel.MODEL_LAYERS, HunterArmorModel::createArmorMeshSet);
@@ -156,7 +159,7 @@ public class NyctoClient implements ClientModInitializer {
 	}
 
 	private void initScreens() {
-		MenuScreens.register(NyctoMenuTypes.VAMPIRE_ALTAR, VampireAltarScreen::new);
+		registerMenuScreen(NyctoMenuTypes.VAMPIRE_ALTAR, VampireAltarScreen::new);
 	}
 
 	private void initPayloads() {

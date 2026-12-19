@@ -25,7 +25,7 @@ public abstract class AvatarRendererMixin extends LivingEntityRenderer<AbstractC
 		super(context, model, shadow);
 	}
 
-	@Inject(method = "renderHand", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "submitHand", at = @At("HEAD"), cancellable = true)
 	private void nycto$darkForm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, Identifier skinTexture, ModelPart arm, boolean hasSleeve, CallbackInfo ci) {
 		if (FormChangeClientEvent.darkFormModel != null) {
 			boolean left = arm == model.leftArm;

@@ -15,14 +15,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 
 public class FirebombItem extends Item implements ProjectileItem {
 	private static final float POWER = 0.75F;
 
 	public FirebombItem(Properties properties) {
 		super(properties);
-		DispenserBlock.registerProjectileBehavior(this);
 	}
 
 	@Override
@@ -40,13 +38,5 @@ public class FirebombItem extends Item implements ProjectileItem {
 	@Override
 	public Projectile asProjectile(Level level, Position position, ItemStack itemStack, Direction direction) {
 		return new Firebomb(level, position.x(), position.y(), position.z(), itemStack);
-	}
-
-	@Override
-	public ProjectileItem.DispenseConfig createDispenseConfig() {
-		return ProjectileItem.DispenseConfig.builder()
-				.uncertainty(ProjectileItem.DispenseConfig.DEFAULT.uncertainty() * 0.5F)
-				.power(ProjectileItem.DispenseConfig.DEFAULT.power() * 1.25F)
-				.build();
 	}
 }

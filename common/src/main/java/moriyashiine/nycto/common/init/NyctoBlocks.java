@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -42,21 +42,21 @@ public class NyctoBlocks {
 	public static final Block GARLIC_WREATH = registerBlock(NyctoBlockItemIds.GARLIC_WREATH, GarlicWreathBlock::new, of()
 			.noCollision()
 			.strength(0.5F)
-			.sound(SoundType.GRASS));
+			.sound(BlockSoundSets.GRASS));
 	public static final Block ACONITE_GARLAND = registerBlock(NyctoBlockItemIds.ACONITE_GARLAND, AconiteGarlandBlock::new, of()
 			.noCollision()
 			.strength(0.5F)
-			.sound(SoundType.GRASS));
+			.sound(BlockSoundSets.GRASS));
 
 	public static final Block WILD_GARLIC = registerBlock(NyctoBlockItemIds.WILD_GARLIC, WildGarlicBlock::new, of()
 			.noCollision()
 			.instabreak()
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.offsetType(BlockBehaviour.OffsetType.XYZ));
 	public static final Block WILD_ACONITE = registerBlock(NyctoBlockItemIds.WILD_ACONITE, WildVegetationBlock::new, of()
 			.noCollision()
 			.instabreak()
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.offsetType(BlockBehaviour.OffsetType.XYZ));
 
 	public static final Block GARLIC = registerBlock(NyctoBlockItemIds.GARLIC, GarlicBlock::new, ofFullCopy(Blocks.CARROTS));
@@ -67,7 +67,7 @@ public class NyctoBlocks {
 			.forceSolidOn()
 			.instrument(NoteBlockInstrument.BASS)
 			.noOcclusion()
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.strength(2)
 			.pushReaction(PushReaction.POPPED)
 			.isRedstoneConductor(Blocks::never));

@@ -13,12 +13,12 @@ public record FullDaggerProperty() implements ConditionalItemModelProperty {
 	public static final MapCodec<FullDaggerProperty> MAP_CODEC = MapCodec.unit(new FullDaggerProperty());
 
 	@Override
-	public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
-		return VampiricDaggerItem.isFull(stack);
+	public MapCodec<FullDaggerProperty> type() {
+		return MAP_CODEC;
 	}
 
 	@Override
-	public MapCodec<FullDaggerProperty> type() {
-		return MAP_CODEC;
+	public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
+		return VampiricDaggerItem.isFull(stack);
 	}
 }

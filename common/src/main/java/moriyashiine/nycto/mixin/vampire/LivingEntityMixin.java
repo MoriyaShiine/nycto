@@ -29,7 +29,7 @@ public abstract class LivingEntityMixin extends Entity {
 	}
 
 	@SuppressWarnings("ConstantValue")
-	@ModifyArg(method = "getVisibilityPercent", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D"), index = 0)
+	@ModifyArg(method = "getVisibilityPercent", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"), index = 0)
 	private double nycto$vampire(double original, @Local(argsOnly = true) Entity targetingEntity) {
 		if (targetingEntity != null && !targetingEntity.is(ConventionalEntityTypeTags.BOSSES) && targetingEntity.is(EntityTypeTags.UNDEAD) && NyctoAPI.isVampire(this)) {
 			if ((Object) this instanceof Player player && VilePresenceWeakness.shouldApply(player)) {

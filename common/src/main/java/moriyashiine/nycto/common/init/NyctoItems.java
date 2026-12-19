@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
@@ -120,10 +121,12 @@ public class NyctoItems {
 
 	public static final Item WOODEN_STAKE = registerItem(NyctoBlockItemIds.WOODEN_STAKE.item(), properties -> new WoodenStakeItem(NyctoBlocks.WOODEN_STAKE, properties), properties()
 			.useBlockDescriptionPrefix()
-			.attributes(ToolMaterial.WOOD.createToolAttributes(WoodenStakeItem.DAMAGE, -3.6F)));
+			.attributes(ToolMaterial.WOOD.createToolAttributes(WoodenStakeItem.DAMAGE, -3.6F))
+			.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 	public static final Item FIREBOMB = registerItem(NyctoBlockItemIds.FIREBOMB.item(), FirebombItem::new, properties()
 			.useBlockDescriptionPrefix()
-			.stacksTo(16));
+			.stacksTo(16)
+			.dispensed(DispenseBehaviorIds.THROWN_POTION));
 
 	public static final Item BLOOD_BOTTLE = registerItem(NyctoItemIds.BLOOD_BOTTLE, drink(NyctoConsumables.BLOOD_BOTTLE));
 	public static final Item VAMPIRE_BLOOD_BOTTLE = registerItem(NyctoItemIds.VAMPIRE_BLOOD_BOTTLE, drink(NyctoConsumables.VAMPIRE_BLOOD_BOTTLE));
@@ -165,9 +168,11 @@ public class NyctoItems {
 			.delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(NyctoBannerPatternTags.PATTERN_ITEM_HUNTERS_MARK)));
 
 	public static final Item VAMPIRE_SPAWN_EGG = registerItem(NyctoItemIds.VAMPIRE_SPAWN_EGG, SpawnEggItem::new, properties()
-			.spawnEgg(NyctoEntityTypes.VAMPIRE));
+			.spawns(NyctoEntityTypes.VAMPIRE)
+			.dispensed(DispenseBehaviorIds.SPAWN_EGG));
 	public static final Item HUNTER_SPAWN_EGG = registerItem(NyctoItemIds.HUNTER_SPAWN_EGG, SpawnEggItem::new, properties()
-			.spawnEgg(NyctoEntityTypes.HUNTER));
+			.spawns(NyctoEntityTypes.HUNTER)
+			.dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
 	public static Item registerCoffin(BlockItemId id, Block block) {
 		return registerBlockItem(id, block, properties()

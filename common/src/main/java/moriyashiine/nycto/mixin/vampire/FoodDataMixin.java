@@ -44,7 +44,7 @@ public abstract class FoodDataMixin {
 					exhaustionLevel = 0;
 					NyctoAPI.drainBlood(player, 1);
 				}
-				if (player.level().getGameTime() % VampireTransformation.getHealTicks(player) == 0 && player.isHurt() && player.level().getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)) {
+				if (player.level().getGameTime() % VampireTransformation.getHealTicks(player) == 0 && player.canHealNaturally() && player.level().getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)) {
 					player.heal(1);
 					addExhaustion(2 / VampireTransformation.VAMPIRE_EXHAUSTION_MULTIPLIER);
 				}
@@ -56,7 +56,7 @@ public abstract class FoodDataMixin {
 		}
 	}
 
-	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isHurt()Z"))
+	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;canHealNaturally()Z"))
 	private boolean nycto$vampire(boolean original) {
 		return original && !vampire;
 	}

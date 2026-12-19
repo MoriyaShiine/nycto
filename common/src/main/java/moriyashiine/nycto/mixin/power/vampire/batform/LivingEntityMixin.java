@@ -21,7 +21,7 @@ public class LivingEntityMixin {
 	}
 
 	@SuppressWarnings("ConstantValue")
-	@ModifyArg(method = "getVisibilityPercent", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D"), index = 0)
+	@ModifyArg(method = "getVisibilityPercent", at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D"), index = 0)
 	private double nycto$batForm(double original, @Local(argsOnly = true) Entity targetingEntity) {
 		if (targetingEntity != null && !targetingEntity.is(ConventionalEntityTypeTags.BOSSES) && (Object) this instanceof Player player && NyctoEntityComponents.BAT_FORM.get(player).isEnabled()) {
 			return original / 2;

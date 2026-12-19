@@ -4,7 +4,6 @@ import moriyashiine.nycto.common.Nycto;
 import moriyashiine.nycto.common.component.entity.SunExposureComponent;
 import moriyashiine.nycto.common.init.NyctoEntityComponents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -17,7 +16,7 @@ public class SunExposureHudElement implements HudElement {
 	private static final Identifier SUN_EXPOSURE_VEINS = Nycto.id("textures/misc/sun_exposure_veins.png");
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft client = Minecraft.getInstance();
 		Player player = client.player;
 		if (player != null) {

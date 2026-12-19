@@ -8,7 +8,7 @@ import moriyashiine.nycto.common.world.item.consumeeffects.FillBloodConsumeEffec
 import moriyashiine.nycto.common.world.level.block.BloodFountainBlock;
 import moriyashiine.strawberrylib.api.module.SLibUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
@@ -121,13 +121,13 @@ public class BloodFountainBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-		return saveWithoutMetadata(registries);
+	public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
 	}
 
 	@Override
-	public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+		return saveCustomOnly(registries);
 	}
 
 	public boolean insertBottle(ItemStack stack) {
